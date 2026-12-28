@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake - Schritt 5: Wachsende Schlange</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background-color: #2c3e50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+        }
+
+        .title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #3498db;
+        }
+
+        .score-board {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            min-width: 200px;
+        }
+
+        .score {
+            font-size: 32px;
+            font-weight: bold;
+            color: #f39c12;
+        }
+
+        .length {
+            font-size: 18px;
+            color: #2ecc71;
+            margin-top: 10px;
+        }
+
+        .game-area {
+            width: 600px;
+            height: 400px;
+            background-color: #122c46;
+            border: 3px solid #3498db;
+            position: relative;
+            border-radius: 10px;
+        }
+
+        .snake-head {
+            width: 20px;
+            height: 20px;
+            background-color: #2ecc71;
+            position: absolute;
+            top: 200px;
+            left: 300px;
+            border-radius: 3px;
+            border: 1px solid #0ca819;
+            transition: all 0.1s ease;
+        }
+
+        .snake-body {
+            width: 20px;
+            height: 20px;
+            background-color: #1fbae0;
+            position: absolute;
+            border-radius: 2px;
+            border: 1px solid #356637;
+            transition: all 0.1s ease;
+        }
+
+        .food {
+            width: 20px;
+            height: 20px;
+            background-color: #e74c3c;
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid #c0392b;
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0% {
+                box-shadow: 0 0 5px #e74c3c;
+            }
+
+            50% {
+                box-shadow: 0 0 15px #e74c3c, 0 0 20px #e74c3c;
+            }
+
+            100% {
+                box-shadow: 0 0 5px #e74c3c;
+            }
+        }
+
+        .eat-effect {
+            position: absolute;
+            color: #f39c12;
+            font-size: 24px;
+            font-weight: bold;
+            pointer-events: none;
+            animation: eatAnimation 1s ease-out;
+        }
+
+        @keyframes eatAnimation {
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(2) translateY(-30px);
+            }
+        }
+
+        .warning {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(236, 34, 12, 0.9);
+            color: rgb(223, 223, 223);
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .controls {
+            margin-top: 20px;
+            text-align: center;
+            background: #ffffff1a;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .info {
+            margin-top: 10px;
+            text-align: center;
+            background: #ffffff1a;
+            padding: 15px;
+            border-radius: 10px;
+            max-width: 500px;
+        }
+    </style>
+</head>
+
+<body onkeydown="moveSnake(event)">
+    <div class="title">🐍 Snake Spiel - Schritt 5</div>
+
+    <div class="score-board">
+        <div>🏆 Punkte</div>
+        <div class="score" id="score">0</div>
+        <div class="length">Länge: <span id="length">1</span></div>
+    </div>
+
+    <div class="game-area" id="gameArea">
+        <div class="snake-head" id="snakeHead"></div>
+        <div class="food" id="food"></div>
+        <div class="warning" id="warning">⚠️ Schlange kann nicht durch die Wand!</div>
+    </div>
+
+    <div class="controls">
+        <h3>🎮 Steuerung:</h3>
+        <p>
+            <strong>↑</strong> Nach oben |
+            <strong>↓</strong> Nach unten |
+            <strong>←</strong> Nach links |
+            <strong>→</strong> Nach rechts
+        </p>
+        <p><em>Sammle Äpfel und beobachte wie deine Schlange wächst!</em></p>
+    </div>
+
+    <div class="info">
+        
+        <br>
+        <p><strong>Jetzt wächst die Schlange wie im echten Snake!</strong></p>
+        <p>Der Kopf ist dunkelgrün, der Körper hellgrün.</p>
+    </div>
+
+    <script src="schritt5.js"></script>
+    <a href="index.html">Zurüksetzen</a>
+</body>
+
+</html>

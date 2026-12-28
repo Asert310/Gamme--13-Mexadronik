@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe</title>
+
+    <style>
+        body {
+            background-color: coral;
+            font-family: Arial, sans-serif;
+        }
+
+        .zeile {
+            clear: both;
+        }
+
+        .zeile div {
+            padding: 10px;
+            border: 1px solid black;
+            height: 30px;
+            width: 30px;
+            float: left;
+            text-align: center;
+            font-size: 25px;
+            cursor: pointer;
+            background-color: white;
+        }
+
+        button, select {
+            margin: 10px 0;
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Tic-Tac-Toe</h2>
+
+    <p> KI hat dieses Spiel erstellt!</p>
+
+    <label for="modus">Spielmodus:</label>
+    <select id="modus" onchange="neustart()">
+        <option value="spieler">Gegen einen Spieler</option>
+        <option value="ki">Gegen die KI</option>
+    </select>
+
+    <p id="status">Spieler O ist dran.</p>
+
+    <div>
+        <div class="zeile">
+            <div id="0_0" onclick="setze(this)"></div>
+            <div id="1_0" onclick="setze(this)"></div>
+            <div id="2_0" onclick="setze(this)"></div>
+        </div>
+
+        <div class="zeile">
+            <div id="0_1" onclick="setze(this)"></div>
+            <div id="1_1" onclick="setze(this)"></div>
+            <div id="2_1" onclick="setze(this)"></div>
+        </div>
+
+        <div class="zeile">
+            <div id="0_2" onclick="setze(this)"></div>
+            <div id="1_2" onclick="setze(this)"></div>
+            <div id="2_2" onclick="setze(this)"></div>
+        </div>
+    </div>
+
+    <div style="clear: both;"></div>
+
+    <button onclick="neustart()">Neues Spiel</button>
+
+    <script src="src3.js"></script>
+    
+</body>
+</html>

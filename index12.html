@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe KI – Version 1.0.3</title>
+
+    <style>
+        body {
+            background-color: coral;
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1, h2 {
+            margin-bottom: 10px;
+        }
+
+        .version {
+            display: inline-block;
+            background: #222;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .bereich {
+            background-color: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 15px 0;
+            max-width: 450px;
+        }
+
+        select, button {
+            padding: 9px;
+            margin: 5px 0;
+            font-size: 15px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .zeile {
+            display: flex;
+            width: max-content;
+        }
+
+        .zeile div {
+            box-sizing: border-box;
+            width: 65px;
+            height: 65px;
+            border: 2px solid black;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .zeile div:hover {
+            background-color: #ffe0d5;
+        }
+
+        .statistik {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .zahl {
+            background-color: #fff0e8;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .zahl strong {
+            display: block;
+            font-size: 25px;
+            margin-top: 5px;
+        }
+
+        .gesperrt {
+            color: gray;
+        }
+
+        #status {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        #faehigkeit {
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .hinweis {
+            font-size: 13px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🎮 Tic-Tac-Toe</h1>
+    <span class="version">VERSION 1.0.3</span>
+
+    <p> KI hat dieses Spiel erstellt!</p>
+
+    <div class="bereich">
+        <h2>⚙️ Einstellungen</h2>
+
+        <label for="modus">Spielmodus:</label>
+        <select id="modus" onchange="neustart()">
+            <option value="ki">Gegen die KI</option>
+            <option value="spieler">Gegen einen Freund</option>
+        </select>
+
+        <label for="schwierigkeit">Schwierigkeitsgrad:</label>
+        <select id="schwierigkeit" onchange="neustart()">
+            <option value="leicht">Leicht</option>
+            <option value="mittel">Mittel</option>
+            <option value="schwer">Schwer</option>
+        </select>
+
+        <label for="gegner">Gegner auswählen:</label>
+        <select id="gegner" onchange="neustart()">
+            <option value="standard">🤖 Tic-Tac-Toe KI</option>
+            <option value="profi" disabled>🔒 Profi-KI – Gesperrt</option>
+            <option value="meister" disabled>🔒 Meister-KI – Gesperrt</option>
+            <option value="unbesiegbar" disabled>🔒 Unbesiegbare KI – Gesperrt</option>
+        </select>
+
+        <p class="hinweis">
+            Weitere KI-Gegner werden in zukünftigen Versionen freigeschaltet.
+        </p>
+    </div>
+
+    <div class="bereich">
+        <h2>🏆 Deine Statistik</h2>
+
+        <div class="statistik">
+            <div class="zahl">
+                Gespielte Spiele
+                <strong id="spiele">0</strong>
+            </div>
+
+            <div class="zahl">
+                Siege
+                <strong id="siege">0</strong>
+            </div>
+
+            <div class="zahl">
+                Niederlagen
+                <strong id="niederlagen">0</strong>
+            </div>
+
+            <div class="zahl">
+                Unentschieden
+                <strong id="unentschieden">0</strong>
+            </div>
+        </div>
+
+        <p>Gewinnquote: <strong id="quote">0 %</strong></p>
+
+        <p>Dein Können:</p>
+        <p id="faehigkeit">Anfänger 🌱</p>
+        <p id="fortschritt">Spiele deine erste Partie!</p>
+    </div>
+
+    <div class="bereich">
+        <h2>♟️ Spielfeld</h2>
+
+        <p id="status">Du bist O. Du bist dran!</p>
+
+        <div>
+            <div class="zeile">
+                <div id="0_0" onclick="setze(this)"></div>
+                <div id="1_0" onclick="setze(this)"></div>
+                <div id="2_0" onclick="setze(this)"></div>
+            </div>
+
+            <div class="zeile">
+                <div id="0_1" onclick="setze(this)"></div>
+                <div id="1_1" onclick="setze(this)"></div>
+                <div id="2_1" onclick="setze(this)"></div>
+            </div>
+
+            <div class="zeile">
+                <div id="0_2" onclick="setze(this)"></div>
+                <div id="1_2" onclick="setze(this)"></div>
+                <div id="2_2" onclick="setze(this)"></div>
+            </div>
+        </div>
+
+        <div style="clear: both;"></div>
+
+        <button onclick="neustart()">🔄 Neues Spiel</button>
+    </div>
+
+    <p class="hinweis">
+        Tic-Tac-Toe KI · Version 1.0.3
+    </p>
+
+    <script src="src4.js"></script>
+    <p> KI hat dieses Spiel erstellt!</p>
+</body>
+
+</html>
